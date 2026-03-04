@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Bé Iuu 8/3 - Trái Tim 3D Mọng</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(circle, #fff0f3 0%, #ffe4e9 60%, #ffcbd1 100%); 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* DÂY TREO UỐN LƯỢN */
+        .photo-wall {
+            width: 95vw;
+            height: 350px;
+            position: relative;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            z-index: 5;
+        }
+
+        .string {
+            width: 100%;
+            height: 8px;
+            background: none;
+            position: absolute;
+            top: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            border-bottom: 3px solid #d2b48c;
+            border-radius: 50% 50% 0 0;
+            box-shadow: inset 0 -3px 6px rgba(0,0,0,0.1);
+        }
+
+        .photo-item {
+            width: 14%; 
+            max-width: 140px;
+            position: relative;
+            transform-origin: top center;
+            opacity: 0; 
+            animation: fadeInSwing 2s forwards, swing 3.5s ease-in-out infinite;
+            margin-top: 15px;
+        }
+
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 22px;
+            background-color: #deb887;
+            border-radius: 2px;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 6px 6px 20px 6px;
+            border-radius: 2px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: block;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* NỘI DUNG CHỮ CỐ ĐỊNH */
+        .content-text {
+            text-align: center;
+            margin-top: 20px;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 3.5rem; 
+            margin: 0;
+            text-shadow: 3px 3px 15px rgba(255, 77, 109, 0.3);
+            animation: textGroove 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .name {
+            color: #ff758f;
+            font-size: 2.5rem; 
+            font-weight: bold;
+            margin-top: 10px;
+            animation: textGroove 3s ease-in-out infinite reverse;
+            display: block;
+        }
+
+        .wish {
+            color: #c9184a;
+            font-size: 1.6rem; 
+            font-style: italic;
+            margin-top: 25px;
+            font-weight: 500;
+            animation: breath 4s ease-in-out infinite;
+        }
+
+        @keyframes textGroove {
+            0%, 100% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.15) rotate(2deg); } 
+        }
+
+        @keyframes breath {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        @keyframes fadeInSwing {
+            0% { opacity: 0; transform: translateY(-20px) rotate(-10deg); }
+            100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(1.5deg); }
+            50% { transform: rotate(-1.5deg); }
+        }
+
+        /* HIỆU ỨNG BAY CHUNG */
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(-20deg) scale(0.5); opacity: 0; }
+            15% { opacity: 0.8; }
+            85% { opacity: 0.8; }
+            100% { transform: translateY(-130vh) rotate(20deg) scale(1.4); opacity: 0; }
+        }
+
+        /* CSS CHO TRÁI TIM BAY 3D MỌNG */
+        .heart-3d {
+            position: absolute;
+            bottom: -150px;
+            width: 45px; /* To hơn để dễ thấy 3D */
+            height: 45px;
+            background: #ff4d6d;
+            transform: rotate(-45deg);
+            /* Đổ bóng phức tạp tạo khối 3D */
+            box-shadow: -5px 10px 20px rgba(0,0,0,0.1), /* Bóng đổ ngoài */
+                        inset -5px -5px 15px rgba(0,0,0,0.2), /* Bóng nội khối */
+                        inset 5px 5px 10px rgba(255, 255, 255, 0.4); /* Bóng sáng bề mặt */
+            animation: flyUp 3d linear infinite; /* Sử dụng animation xoay 3D */
+            z-index: 1;
+        }
+
+        .heart-3d::before, .heart-3d::after {
+            content: '';
+            position: absolute;
+            width: 45px; 
+            height: 45px;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .heart-3d::before { 
+            top: -22.5px; 
+            left: 0; 
+            /* Thêm độ bóng trên bề mặt tròn */
+            box-shadow: inset 5px 5px 10px rgba(255, 255, 255, 0.4);
+        }
+        .heart-3d::after { 
+            top: 0; 
+            left: 22.5px; 
+            box-shadow: inset -2px 2px 5px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Thêm animation xoay 3D */
+        @keyframes flyUp3d {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.5); opacity: 0; }
+            15% { opacity: 0.8; }
+            50% { transform: translateY(-65vh) rotate(15deg) scale(1); } /* Xoay nhẹ giữa trời */
+            85% { opacity: 0.8; }
+            100% { transform: translateY(-130vh) rotate(-45deg) scale(1.4); opacity: 0; }
+        }
+
+        .flying-text {
+            position: absolute;
+            bottom: -100px;
+            font-weight: bold;
+            font-style: italic;
+            white-space: nowrap;
+            animation: flyUp linear infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="photo-wall">
+        <div class="string">
+            <div class="photo-item" style="animation-delay: 0.2s;"><div class="polaroid"><img src="IMG_1364.jpeg"></div></div>
+            <div class="photo-item" style="animation-delay: 0.6s;"><div class="polaroid"><img src="anh1.jpeg"></div></div>
+            <div class="photo-item" style="animation-delay: 1.0s;"><div class="polaroid"><img src="anh2.jpeg"></div></div>
+            <div class="photo-item" style="animation-delay: 1.4s;"><div class="polaroid"><img src="anh3.jpeg"></div></div>
+            <div class="photo-item" style="animation-delay: 1.8s;"><div class="polaroid"><img src="anh4.jpeg"></div></div>
+            <div class="photo-item" style="animation-delay: 2.2s;"><div class="polaroid"><img src="anh5.jpeg"></div></div>
+        </div>
+    </div>
+
+    <div class="content-text">
+        <h1>Chúc mừng 8/3</h1>
+        <div class="name">🌸 Bé iuu 🌸</div>
+        <p class="wish">Chúc em luôn xinh đẹp và hạnh phúc!</p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-3d');
+            heart.style.left = Math.random() * 100 + "vw";
+            const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#fb6f92'];
+            heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            // Sử dụng animation xoay 3D mới
+            heart.style.animationName = "flyUp3d"; 
+            heart.style.animationDuration = Math.random() * 3 + 5 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+
+        function createFlyingText() {
+            const textEl = document.createElement('div');
+            textEl.classList.add('flying-text');
+            
+            const messages = ["Yêu em", "Xoàiii iuu"];
+            textEl.innerText = messages[Math.floor(Math.random() * messages.length)];
+            
+            textEl.style.left = Math.random() * 90 + "vw";
+            const colors = ['#ff4d6d', '#c9184a', '#ff758f'];
+            textEl.style.color = colors[Math.floor(Math.random() * colors.length)];
+            textEl.style.fontSize = (Math.random() * 0.5 + 1.2) + "rem"; 
+            
+            textEl.style.animationDuration = Math.random() * 4 + 6 + "s";
+            document.body.appendChild(textEl);
+            setTimeout(() => { textEl.remove(); }, 10000);
+        }
+
+        setInterval(createHeart, 600);
+        setInterval(createFlyingText, 2000); 
+    </script>
+</body>
+</html>
